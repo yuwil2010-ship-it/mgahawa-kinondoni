@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="sw" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ladha ya Kinondoni - Chakula Halisi cha Nyumbani</title>
+    
+    <!-- Google Fonts: Poppins & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        },
+                        brandYellow: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                        'heading': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, .heading-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen relative overflow-x-hidden">
+
+    <!-- Top Promo Alert Bar -->
+    <div class="bg-brandGreen-800 text-brandYellow-400 text-xs font-semibold py-1.5 px-4 text-center z-50">
+        <span class="inline-block animate-bounce mr-1">🚚</span> Usafirishaji wa bure kwa maeneo ya Kinondoni Manyanya na Mwananyamala leo!
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm z-40 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-brandGreen-600 flex items-center justify-center text-white shadow-md shadow-brandGreen-500/30">
+                    <i class="fa-solid fa-utensils text-lg"></i>
+                </div>
+                <div>
+                    <span class="block text-lg font-extrabold text-brandGreen-800 leading-none tracking-tight">LADHA YA</span>
+                    <span class="block text-xs font-bold text-brandYellow-500 uppercase tracking-widest">Kinondoni</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links (Hidden on mobile but clean) -->
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-stone-600">
+                <a href="#hero" class="hover:text-brandGreen-600 transition">Nyumbani</a>
+                <a href="#menu" class="hover:text-brandGreen-600 transition">Menu Yetu</a>
+                <a href="#sifa" class="hover:text-brandGreen-600 transition">Sifa Zetu</a>
+                <a href="#contact" class="hover:text-brandGreen-600 transition">Mawasiliano</a>
+            </nav>
+
+            <!-- Quick Action CTA -->
+            <div class="flex items-center space-x-2">
+                <!-- Cart Trigger Widget -->
+                <button onclick="toggleCartDrawer()" class="relative p-2 text-stone-700 hover:text-brandGreen-600 transition mr-2 focus:outline-none">
+                    <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-brandYellow-500 text-brandGreen-900 font-extrabold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm hidden">0</span>
+                </button>
+
+                <a href="tel:+255712345678" class="bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold px-4 py-2 rounded-full text-xs md:text-sm shadow-md shadow-brandGreen-500/20 flex items-center space-x-1.5 transition transform active:scale-95">
+                    <i class="fa-solid fa-phone"></i>
+                    <span class="hidden sm:inline">Piga Simu</span>
+                    <span class="sm:hidden">Piga</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-stone-900 text-white overflow-hidden py-16 md:py-24">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Chakula cha Kiswahili" class="w-full h-full object-cover">
+        </div>
+        <!-- Gradient overlay for text readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-transparent z-10"></div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-20 text-center">
+            <!-- Badging -->
+            <span class="inline-flex items-center space-x-1 bg-brandYellow-500 text-brandGreen-900 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full mb-6 shadow-lg animate-pulse">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span>Vyakula vya Nyumbani Kinondoni</span>
+            </span>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
+                Ladha Halisi ya Nyumbani, <br>
+                <span class="text-brandYellow-400">Kiganjani Mwako!</span>
+            </h1>
+
+            <!-- Catchy Sub-headline -->
+            <p class="text-base sm:text-lg text-stone-200 max-w-xl mx-auto mb-8 font-light leading-relaxed">
+                Tunakuandalia vyakula safi na vitamu vya asili ya Kitanzania hapa Kinondoni. Safiri na ladha ya viungo vya asili vilivyopikwa kwa ustadi na upendo mkubwa.
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto bg-brandYellow-500 hover:bg-brandYellow-400 text-brandGreen-950 font-extrabold text-base px-8 py-4 rounded-xl shadow-lg shadow-brandYellow-500/20 transition transform hover:-translate-y-0.5 active:translate-y-0 text-center flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Angalia Menu Yetu</span>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold text-base px-8 py-4 rounded-xl border border-white/20 transition backdrop-blur-sm text-center flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Tupo Wapi Kinondoni?</span>
+                </a>
+            </div>
+
+            <!-- Quick Delivery Promo Tag -->
+            <div class="mt-8 flex justify-center items-center space-x-4 text-xs sm:text-sm text-stone-300">
+                <div class="flex items-center space-x-1.5">
+                    <i class="fa-solid fa-clock text-brandYellow-400"></i>
+                    <span>Mchana na Usiku</span>
+                </div>
+                <span class="text-stone-500">•</span>
+                <div class="flex items-center space-x-1.5">
+                    <i class="fa-solid fa-truck-fast text-brandYellow-400"></i>
+                    <span>Delivery ya Dakika 30</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section id="menu" class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brandGreen-800 tracking-tight">Vyakula Maarufu (Menu Yetu)</h2>
+            <div class="w-20 h-1 bg-brandYellow-500 mx-auto mt-2 rounded-full"></div>
+            <p class="text-stone-600 mt-3 text-sm sm:text-base max-w-lg mx-auto">Chagua chakula unachokipenda kutoka kwenye jiko letu leo na uletewe haraka au kujiandaa kukifuata.</p>
+        </div>
+
+        <!-- Menu Filter Tabs -->
+        <div class="flex justify-center space-x-2 mb-8 overflow-x-auto pb-2 scrollbar-none">
+            <button onclick="filterMenu('all')" class="menu-tab-btn active bg-brandGreen-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition">Vyote</button>
+            <button onclick="filterMenu('mlo-kamili')" class="menu-tab-btn bg-white hover:bg-stone-100 text-stone-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition border border-stone-200">Milo Kamili</button>
+            <button onclick="filterMenu('vitafunio')" class="menu-tab-btn bg-white hover:bg-stone-100 text-stone-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition border border-stone-200">Vitafunio / Bites</button>
+            <button onclick="filterMenu('vinywaji')" class="menu-tab-btn bg-white hover:bg-stone-100 text-stone-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition border border-stone-200">Vinywaji</button>
+        </div>
+
+        <!-- Grid of Dishes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Dish 1 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col" data-category="mlo-kamili">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80" alt="Pilau ya Ng'ombe" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 7,000</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Pilau la Ng'ombe la Kiswahili</h3>
+                            <span class="text-xs text-brandYellow-600 bg-brandYellow-50 font-semibold px-2 py-0.5 rounded-md">Inapendwa sana</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Pilau lenye viungo halisi vya Zanzibar, lililoiva vizuri na kukolea vizuri, likisindikizwa na kachumbari safi ya nyanya na ndizi mbivu.</p>
+                    </div>
+                    <button onclick="addToCart('Pilau la Ng\'ombe', 7000)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 2 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col" data-category="mlo-kamili">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Ugali Nyama Choma" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 8,500</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Ugali Nyama Choma na Mboga</h3>
+                            <span class="text-xs text-stone-500 bg-stone-100 font-semibold px-2 py-0.5 rounded-md">Asili</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Ugali wa moto wa dona au sembe uliopikwa vizuri, unaosindikizwa na nyama choma ya ng'ombe/mbuzi, kisamvu au mchicha na pilipili ya pembeni.</p>
+                    </div>
+                    <button onclick="addToCart('Ugali Nyama Choma', 8500)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 3 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col" data-category="mlo-kamili">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Wali Nazi na Samaki" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 9,000</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Wali wa Nazi na Samaki wa Kupaka</h3>
+                            <span class="text-xs text-brandYellow-600 bg-brandYellow-50 font-semibold px-2 py-0.5 rounded-md">Mchuzi Tamu</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Wali laini wa nazi uliopikwa vizuri, ukisindikizwa na mchuzi mzito wa nazi wa samaki (Sato au Sangara) wa kupaka wenye viungo murua.</p>
+                    </div>
+                    <button onclick="addToCart('Wali Nazi na Samaki', 9000)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 4 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col" data-category="vitafunio">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80" alt="Mishikaki na Chips" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 4,500</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Mishikaki ya Ng'ombe (Pande 3)</h3>
+                            <span class="text-xs text-stone-500 bg-stone-100 font-semibold px-2 py-0.5 rounded-md">Bites</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Mishikaki laini na yenye viungo vyenye kupenya hadi ndani, iliyochomwa kwenye mkaa kiasi cha kuacha nyama ikiwa laini na yenye majimaji ya kitamu.</p>
+                    </div>
+                    <button onclick="addToCart('Mishikaki (Pande 3)', 4500)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 5 (Vitafunio Category) -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col hidden" data-category="vitafunio">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80" alt="Samosa na Chapati" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 3,000</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Samosa za Nyama (Pcs 3)</h3>
+                            <span class="text-xs text-stone-500 bg-stone-100 font-semibold px-2 py-0.5 rounded-md">Crispy</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Samosa crispy zenye kujazwa nyama ya kusaga ya ng'ombe iliyoungwa vizuri kwa kitunguu swomu na tangawizi.</p>
+                    </div>
+                    <button onclick="addToCart('Samosa za Nyama (Pcs 3)', 3000)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 6 (Vinywaji Category) -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col hidden" data-category="vinywaji">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=800&q=80" alt="Juice ya Ukwaju" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 2,500</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Juice ya Ukwaju ya Baridi</h3>
+                            <span class="text-xs text-brandYellow-600 bg-brandYellow-50 font-semibold px-2 py-0.5 rounded-md">Natural</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Ukwaju asilia uliotengenezwa kwa umakini ukisindikizwa na viungo kidogo vya kurembesha ladha. Inakata kiu vizuri sana.</p>
+                    </div>
+                    <button onclick="addToCart('Juice ya Ukwaju', 2500)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dish 7 (Vinywaji Category) -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-stone-100 flex flex-col hidden" data-category="vinywaji">
+                <div class="relative h-48 overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=800&q=80" alt="Juice ya Passion" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    <span class="absolute top-3 right-3 bg-brandYellow-500 text-brandGreen-950 font-black text-xs px-2.5 py-1 rounded-full shadow">Tsh 2,500</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-brandGreen-800 leading-tight">Juice ya Passion na Tangawizi</h3>
+                            <span class="text-xs text-stone-500 bg-stone-100 font-semibold px-2 py-0.5 rounded-md">Safi</span>
+                        </div>
+                        <p class="text-stone-500 text-xs line-clamp-3 mb-4 leading-relaxed">Juice freshi ya Passion iliyosagwa ikiwa na tangawizi kidogo kuongeza ladha, utamu na afya.</p>
+                    </div>
+                    <button onclick="addToCart('Juice ya Passion', 2500)" class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agiza Sasa</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Cart Sliding Drawer (Overlays page on toggle) -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-stone-100 hidden">
+        <!-- Cart Header -->
+        <div class="p-4 bg-brandGreen-800 text-white flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bag-shopping text-xl text-brandYellow-400"></i>
+                <h3 class="font-bold text-lg">Kikapu Chako cha Agizo</h3>
+            </div>
+            <button onclick="toggleCartDrawer()" class="p-2 hover:bg-brandGreen-700 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List (Scrollable) -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Empty Cart State -->
+            <div id="empty-cart-message" class="text-center py-16 text-stone-400">
+                <i class="fa-solid fa-cart-flatbed text-5xl mb-4 text-stone-300"></i>
+                <p class="text-sm">Kikapu chako kiko tupu kwa sasa.</p>
+                <button onclick="toggleCartDrawer(); window.location.hash='#menu';" class="mt-4 text-xs font-bold text-brandGreen-600 underline">Bonyeza hapa kuchagua chakula</button>
+            </div>
+        </div>
+
+        <!-- Cart Footer with Checkout info -->
+        <div id="cart-footer" class="p-4 bg-stone-50 border-t border-stone-200 hidden">
+            <!-- Checkout Fields for WhatsApp Order -->
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Jina Lako:</label>
+                    <input type="text" id="customer-name" placeholder="Mfano: Juma Ally" class="w-full text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-brandGreen-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Mahali/Anwani ya Delivery (Kinondoni):</label>
+                    <input type="text" id="customer-location" placeholder="Mfano: Manyanya, karibu na msikiti" class="w-full text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-brandGreen-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Njia ya Agizo:</label>
+                    <select id="delivery-method" class="w-full text-sm bg-white border border-stone-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-brandGreen-500 focus:outline-none">
+                        <option value="Delivery">Niletee chakula (Delivery)</option>
+                        <option value="Pick-up">Nitakuja kuchukua mwenyewe</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Pricing summary -->
+            <div class="flex justify-between items-center py-3 border-t border-dashed border-stone-300 text-stone-700">
+                <span class="font-semibold text-sm">Jumla ya Vyakula:</span>
+                <span id="cart-subtotal" class="font-bold text-base text-brandGreen-800">Tsh 0</span>
+            </div>
+            
+            <!-- WhatsApp Trigger Button -->
+            <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center space-x-2 text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Tuma Agizo WhatsApp</span>
+            </button>
+            <p class="text-[10px] text-center text-stone-400 mt-2">Kubonyeza hapa kutatuma muhtasari wa agizo lako moja kwa moja WhatsApp kwetu.</p>
+        </div>
+    </div>
+    <!-- Cart Backdrop overlay -->
+    <div id="cart-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+    <!-- Features & Services Section -->
+    <section id="sifa" class="py-16 bg-brandGreen-800 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-xs font-extrabold text-brandYellow-400 uppercase tracking-widest block mb-2">Kwa Nini Utuchague Sisi?</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Huduma Yetu na Sifa Zetu Kuu</h2>
+                <div class="w-16 h-1 bg-brandYellow-400 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-brandGreen-900/60 p-6 rounded-2xl border border-brandGreen-700/50 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-brandYellow-500 text-brandGreen-950 rounded-full flex items-center justify-center text-2xl mb-4 shadow-lg shadow-brandYellow-500/20">
+                        <i class="fa-solid fa-pepper-hot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-brandYellow-400">Chakula Moto na Safi</h3>
+                    <p class="text-sm text-brandGreen-100 leading-relaxed font-light">
+                        Chakula kinatayarishwa na kupikwa kwa kufuata viwango vyote vya usafi na afya. Tunahakikisha kinakufikia kikiwa cha moto sana kama kimetoka jikoni sasa hivi.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-brandGreen-900/60 p-6 rounded-2xl border border-brandGreen-700/50 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-brandYellow-500 text-brandGreen-950 rounded-full flex items-center justify-center text-2xl mb-4 shadow-lg shadow-brandYellow-500/20">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-brandYellow-400">Usafirishaji wa Haraka</h3>
+                    <p class="text-sm text-brandGreen-100 leading-relaxed font-light">
+                        Tuna wasafirishaji binafsi waliopo hapa Kinondoni tayari kukimbiza chakula chako kwenye ofisi au nyumba yako popote pale Kinondoni kwa dakika chache tu.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-brandGreen-900/60 p-6 rounded-2xl border border-brandGreen-700/50 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-brandYellow-500 text-brandGreen-950 rounded-full flex items-center justify-center text-2xl mb-4 shadow-lg shadow-brandYellow-500/20">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-brandYellow-400">Ladha Halisi ya Asili</h3>
+                    <p class="text-sm text-brandGreen-100 leading-relaxed font-light">
+                        Hatutumii kemikali, rangi, wala viungo bandia kwenye chakula chetu. Mapishi yetu yanazingatia viungo halisi asilia kama ilivyo siri yetu ya zamani.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-stone-100 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brandGreen-800 tracking-tight">Wanachosema Wateja Wetu</h2>
+                <div class="w-16 h-1 bg-brandYellow-500 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <!-- Testimonial Slider / Static list for mobile but dynamic UI look -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGreen-100 text-brandGreen-800 flex items-center justify-center font-bold">
+                            AJ
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-800">Aisha Juma</h4>
+                            <span class="text-xs text-stone-400">Mkazi wa Kinondoni Manyanya</span>
+                        </div>
+                    </div>
+                    <div class="text-brandYellow-500 text-xs mb-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed italic">
+                        "Pilau lao lina ladha ya kipekee sana! Kila ijumaa huwa nawapigia kuniletea ofisini kwangu, na chakula kinaletwa kikiwa bado cha moto kabisa. Huduma yao ya wateja iko vizuri."
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-brandYellow-100 text-brandYellow-800 flex items-center justify-center font-bold">
+                            KM
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-800">Kassim Mwamba</h4>
+                            <span class="text-xs text-stone-400">Ofisa, Block 41 Kinondoni</span>
+                        </div>
+                    </div>
+                    <div class="text-brandYellow-500 text-xs mb-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed italic">
+                        "Ugali nyama choma wao na ule mchuzi wao wa nazi wa kupaka ni kiboko ya njaa ya mchana! Delivery zao huwa hazichelewi kabisa. Nawapendekeza sana kwa mlo wa mchana."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="contact" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brandGreen-800 tracking-tight">Tupo Wapi & Tupigie Simu</h2>
+                <div class="w-16 h-1 bg-brandYellow-500 mx-auto mt-2 rounded-full"></div>
+                <p class="text-stone-600 mt-2 text-sm">Karibu jikoni kwetu Kinondoni kwa chakula cha hadhi ya juu!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Location Info -->
+                <div class="bg-stone-50 p-6 sm:p-8 rounded-2xl border border-stone-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-lg text-brandGreen-800 mb-6 flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-info text-brandYellow-500"></i>
+                            <span>Maelezo Yetu</span>
+                        </h3>
+                        
+                        <div class="space-y-4 text-sm text-stone-600">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-brandGreen-100 text-brandGreen-800 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-map-pin"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-stone-800 block">Mahali/Mtaa wetu:</strong>
+                                    <span>Kinondoni Road, Manyanya karibu na Makao Makuu ya Studio, Dar es Salaam.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-brandGreen-100 text-brandGreen-800 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-stone-800 block">Masaa ya Kazi:</strong>
+                                    <span>Jumatatu - Jumamosi: Saa 2:00 Asubuhi hadi Saa 4:00 Usiku<br>Jumapili: Saa 4:00 Mchana hadi Saa 3:00 Usiku</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-brandGreen-100 text-brandGreen-800 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-stone-800 block">Piga Simu / Agiza:</strong>
+                                    <a href="tel:+255712345678" class="text-brandGreen-700 font-bold hover:underline">+255 712 345 678</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-stone-200">
+                        <span class="block text-xs font-semibold uppercase text-stone-400 mb-2">Ungana Nasi Kwenye Mitandao</span>
+                        <div class="flex space-x-3">
+                            <a href="#" class="w-9 h-9 rounded-full bg-stone-200 hover:bg-brandGreen-600 hover:text-white flex items-center justify-center text-stone-600 transition"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-9 h-9 rounded-full bg-stone-200 hover:bg-brandGreen-600 hover:text-white flex items-center justify-center text-stone-600 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="w-9 h-9 rounded-full bg-stone-200 hover:bg-brandGreen-600 hover:text-white flex items-center justify-center text-stone-600 transition"><i class="fa-brands fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Map Mock or Interactive Card -->
+                <div class="relative bg-stone-100 rounded-2xl overflow-hidden shadow-sm min-h-[300px] border border-stone-200">
+                    <!-- Embedded Styled Map (OpenStreetMap Mock or Static placeholder looking beautiful) -->
+                    <div class="absolute inset-0 bg-stone-100 flex flex-col justify-center items-center p-6 text-center">
+                        <i class="fa-solid fa-map-location-dot text-5xl text-brandGreen-700/60 mb-4 animate-bounce"></i>
+                        <h4 class="font-bold text-stone-800 mb-1">Mchoro wa Kufika Mgahawani kwetu</h4>
+                        <p class="text-xs text-stone-500 max-w-sm mb-4">Tupo barabara kuu ya kuelekea Manyanya kutokea ushirika, mkono wako wa kulia utaona bango kubwa la "LADHA YA KINONDONI".</p>
+                        
+                        <!-- CTA for Directions -->
+                        <a href="https://maps.google.com" target="_blank" class="bg-brandGreen-700 hover:bg-brandGreen-800 text-white font-bold py-2.5 px-6 rounded-lg shadow text-xs flex items-center space-x-2 transition">
+                            <i class="fa-solid fa-location-arrow"></i>
+                            <span>Fungua Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 text-xs py-8 px-4 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-brandGreen-700 flex items-center justify-center text-white font-bold text-xs">
+                    LK
+                </div>
+                <span class="font-bold text-sm text-stone-200">Ladha ya Kinondoni</span>
+            </div>
+            <p class="text-center sm:text-right">&copy; 2026 Ladha ya Kinondoni. Haki zote zimehifadhiwa.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp Button and Float Widget -->
+    <div class="fixed bottom-6 right-6 flex flex-col items-end space-y-4 z-40">
+        <!-- Floating Mobile Cart Shortcut (Only shows if cart has items) -->
+        <button id="floating-cart-shortcut" onclick="toggleCartDrawer()" class="hidden bg-brandYellow-500 hover:bg-brandYellow-400 text-brandGreen-950 p-4 rounded-full shadow-2xl relative transition-all duration-300 transform scale-0 hover:scale-105 active:scale-95 flex items-center justify-center">
+            <span class="absolute -top-1 -right-1 bg-brandGreen-600 text-white font-black text-xs w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-md">0</span>
+            <i class="fa-solid fa-bag-shopping text-xl"></i>
+        </button>
+
+        <!-- Main Sticky WhatsApp Pulsing Button -->
+        <div class="relative group">
+            <!-- Pulsing ring behind button -->
+            <div class="absolute inset-0 rounded-full bg-emerald-500 pulse-ring"></div>
+            
+            <!-- WhatsApp Tooltip -->
+            <span class="absolute right-14 top-1/2 -translate-y-1/2 bg-stone-900 text-white font-bold text-xs py-1.5 px-3 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none whitespace-nowrap">
+                Agiza sasa WhatsApp! 😋
+            </span>
+            
+            <a href="https://wa.me/255712345678?text=Habari%20Ladha%20ya%20Kinondoni!%20Naomba%20kuulizia%20vyakula%20vya%20leo." target="_blank" class="relative bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-110 active:scale-95">
+                <i class="fa-brands fa-whatsapp text-3xl"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Popup when food is added) -->
+    <div id="toast" class="fixed bottom-6 left-6 right-6 sm:right-auto sm:max-w-xs bg-stone-900 text-white text-sm py-3 px-4 rounded-xl shadow-xl flex items-center justify-between space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+        <div class="flex items-center space-x-2">
+            <span class="text-brandYellow-400">🔥</span>
+            <span id="toast-message" class="font-medium">Chakula kimeongezwa kwenye kikapu!</span>
+        </div>
+        <button onclick="dismissToast()" class="text-stone-400 hover:text-white font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Custom Web App Script Logic -->
+    <script>
+        // Reactive In-Memory Cart State
+        let cart = [];
+
+        // Function to toggle the visible status of the sliding Cart Drawer
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                backdrop.classList.remove('hidden');
+                // Minor timeout to trigger transition
+                setTimeout(() => {
+                    drawer.classList.remove('translate-x-full');
+                }, 50);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    drawer.classList.add('hidden');
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Add item to cart
+        function addToCart(itemName, price) {
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.name === itemName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            // Save state & render
+            updateCartUI();
+            showToast(`${itemName} kimeongezwa kwenye kikapu! 😋`);
+        }
+
+        // Remove single item or decrease qty
+        function removeFromCart(itemName) {
+            const itemIndex = cart.findIndex(item => item.name === itemName);
+            if (itemIndex > -1) {
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity -= 1;
+                } else {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        // Force fully remove item from cart
+        function deleteFromCart(itemName) {
+            cart = cart.filter(item => item.name !== itemName);
+            updateCartUI();
+        }
+
+        // Update counts, badges, and render inner elements of the cart
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountBadge = document.getElementById('cart-count');
+            const floatingCartCountBadge = document.querySelector('#floating-cart-shortcut span');
+            const floatingCartBtn = document.getElementById('floating-cart-shortcut');
+            const emptyCartMsg = document.getElementById('empty-cart-message');
+            const cartFooter = document.getElementById('cart-footer');
+            const subtotalText = document.getElementById('cart-subtotal');
+
+            // Calculate total quantity & price
+            let totalQty = 0;
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                totalQty += item.quantity;
+                totalPrice += (item.price * item.quantity);
+            });
+
+            // Update badges
+            if (totalQty > 0) {
+                cartCountBadge.innerText = totalQty;
+                cartCountBadge.classList.remove('hidden');
+                
+                // Floating bottom mobile button updates
+                floatingCartCountBadge.innerText = totalQty;
+                floatingCartBtn.classList.remove('hidden');
+                floatingCartBtn.classList.remove('scale-0');
+                floatingCartBtn.classList.add('scale-100');
+
+                emptyCartMsg.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+            } else {
+                cartCountBadge.classList.add('hidden');
+                
+                floatingCartBtn.classList.add('scale-0');
+                floatingCartBtn.classList.remove('scale-100');
+                setTimeout(() => {
+                    if (cart.length === 0) floatingCartBtn.classList.add('hidden');
+                }, 300);
+
+                emptyCartMsg.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+            }
+
+            // Subtotal update
+            subtotalText.innerText = `Tsh ${totalPrice.toLocaleString()}`;
+
+            // Render updated lists of DOM items
+            // Remove previous items but keep the empty-state div
+            const items = cartItemsContainer.querySelectorAll('.cart-rendered-item');
+            items.forEach(el => el.remove());
+
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-rendered-item flex justify-between items-center bg-stone-50 p-3 rounded-xl border border-stone-200';
+                itemEl.innerHTML = `
+                    <div class="flex-1 min-w-0 pr-2">
+                        <h4 class="font-bold text-sm text-brandGreen-800 truncate">${item.name}</h4>
+                        <p class="text-xs text-stone-500">Tsh ${item.price.toLocaleString()} kila sahani</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="removeFromCart('${item.name}')" class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center font-bold text-sm transition">-</button>
+                        <span class="font-bold text-sm text-stone-800 w-4 text-center">${item.quantity}</span>
+                        <button onclick="addToCart('${item.name}', ${item.price})" class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center font-bold text-sm transition">+</button>
+                        <button onclick="deleteFromCart('${item.name}')" class="text-stone-400 hover:text-red-500 pl-1 transition"><i class="fa-solid fa-trash-can text-sm"></i></button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+        }
+
+        // WhatsApp Order URL Formatter
+        function sendOrderToWhatsApp() {
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerLocation = document.getElementById('customer-location').value.trim();
+            const deliveryMethod = document.getElementById('delivery-method').value;
+
+            if (!customerName) {
+                alertCustom("Tafadhali weka jina lako ili tukujue!");
+                document.getElementById('customer-name').focus();
+                return;
+            }
+
+            if (!customerLocation && deliveryMethod === 'Delivery') {
+                alertCustom("Tafadhali weka anwani au mahali ulipo Kinondoni kwa ajili ya delivery wetu!");
+                document.getElementById('customer-location').focus();
+                return;
+            }
+
+            // Create sweet-formatted Swahili WhatsApp template
+            let orderText = `*AGIZO LILILOTOKA TOVUTINI - LADHA YA KINONDONI* \n\n`;
+            orderText += `👤 *Mteja:* ${customerName}\n`;
+            orderText += `📍 *Njia ya Agizo:* ${deliveryMethod === 'Delivery' ? 'Niletee (Delivery)' : 'Nitakuja Kuchukua mwenyewe'}\n`;
+            
+            if (deliveryMethod === 'Delivery') {
+                orderText += `🏠 *Anwani/Mahali:* ${customerLocation}\n`;
+            }
+            orderText += `\n*VYAKULA VYANGU:*\n`;
+
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                orderText += `${index + 1}. *${item.name}* (Sahani ${item.quantity}) - Tsh ${itemTotal.toLocaleString()}\n`;
+            });
+
+            orderText += `\n💰 *JUMLA YA BEI:* *Tsh ${subtotal.toLocaleString()}*\n\n`;
+            orderText += `_Tafadhali thibitisha kupokea agizo hili na unijulishe muda wa kuwasili. Asante!_`;
+
+            // WhatsApp number in international format without '+' (e.g. 255712345678)
+            const whatsappNumber = "255712345678"; // <--- WEKA NAMBA YA WHATSAPP YA RESTAURANT HAPA
+            const encodedText = encodeURIComponent(orderText);
+            const waUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            // Open in new tab securely
+            window.open(waUrl, '_blank');
+        }
+
+        // Menu filter tabs logic
+        function filterMenu(category) {
+            // Remove active classes from all tabs
+            const tabs = document.querySelectorAll('.menu-tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brandGreen-700', 'text-white', 'active');
+                tab.classList.add('bg-white', 'hover:bg-stone-100', 'text-stone-700', 'border', 'border-stone-200');
+            });
+
+            // Set current active
+            const currentTab = Array.from(tabs).find(tab => {
+                if (category === 'all') return tab.innerText.includes('Vyote');
+                if (category === 'mlo-kamili') return tab.innerText.includes('Milo Kamili');
+                if (category === 'vitafunio') return tab.innerText.includes('Vitafunio');
+                if (category === 'vinywaji') return tab.innerText.includes('Vinywaji');
+            });
+            
+            if (currentTab) {
+                currentTab.classList.remove('bg-white', 'hover:bg-stone-100', 'text-stone-700', 'border', 'border-stone-200');
+                currentTab.classList.add('bg-brandGreen-700', 'text-white', 'active');
+            }
+
+            // Hide or show items based on dataset
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Custom beautiful alert using a smooth toast layout
+        function alertCustom(message) {
+            showToast(`⚠️ ${message}`);
+        }
+
+        // Toast Popup Trigger Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Hide auto after 4s
+            setTimeout(() => {
+                dismissToast();
+            }, 4000);
+        }
+
+        function dismissToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }
+    </script>
+</body>
+</html>
