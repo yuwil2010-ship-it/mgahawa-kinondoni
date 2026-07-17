@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ladha ya Kinondoni | Chakula Halisi cha Kienyeji - Dar es Salaam</title>
+<meta name="description" content="Ladha ya Kinondoni - Mgahawa wa chakula halisi cha Kitanzania Kinondoni, Dar es Salaam. Pilau, Nyama Choma, Wali wa Nazi na zaidi. Agiza sasa!">
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- FontAwesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Google Fonts: Plus Jakarta Sans — clean geometric sans matching the reference's modern look -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   { DEFAULT: '#14181f', 800: '#1b202a', 700: '#232a37' },
+          flame: { DEFAULT: '#ff5a36', 600: '#e6461f', 50: '#fff0ea' },
+          gold:  '#f0a93a',
+          leafy: '#3f8f5c',
+          off:   '#f8f7f4'
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+        borderRadius: { blob: '42% 58% 65% 35% / 45% 45% 55% 55%' }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8f7f4; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ---------- Signature element: organic "blob" frame behind food photos ---------- */
+  .blob-frame { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+  .blob-frame-alt { border-radius: 58% 42% 35% 65% / 55% 45% 55% 45%; }
+  @keyframes blobMorph {
+    0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+    50%      { border-radius: 58% 42% 48% 52% / 52% 58% 42% 48%; }
+  }
+  .blob-animate { animation: blobMorph 9s ease-in-out infinite; }
+
+  /* scatter dots decoration (small culinary confetti, like the reference's sesame/spice dots) */
+  .dot-scatter { background-image: radial-gradient(currentColor 1.6px, transparent 1.6px); background-size: 14px 14px; }
+
+  /* card hover lift */
+  .lift { transition: transform .3s ease, box-shadow .3s ease; }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 32px -12px rgba(0,0,0,0.18); }
+
+  /* icon chip */
+  .chip { background: #fff0ea; }
+
+  /* WhatsApp pulse */
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.55); }
+    70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  .wa-btn { animation: wa-pulse 2.2s infinite; }
+  .wa-tooltip { opacity: 0; transform: translateX(8px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+  .wa-wrap:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #f0a93a; outline-offset: 2px; }
+  #mobileMenu { transition: max-height .35s ease, opacity .3s ease; }
+</style>
+</head>
+
+<body class="text-ink antialiased">
+
+<!-- ===================== HEADER / NAVBAR ===================== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-ink/95 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-flame flex items-center justify-center text-white text-base">
+        <i class="fa-solid fa-utensils"></i>
+      </span>
+      <span class="font-extrabold text-white text-base sm:text-lg tracking-tight">Ladha ya Kinondoni</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-white/70">
+      <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+      <a href="#sifa" class="hover:text-white transition-colors">Sifa Zetu</a>
+      <a href="#mawasiliano" class="hover:text-white transition-colors">Mawasiliano</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="tel:+255755123456" class="hidden sm:inline-flex items-center gap-2 bg-flame hover:bg-flame-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+        Piga Simu
+      </a>
+      <button id="menuToggle" aria-label="Fungua menyu" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white">
+        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="md:hidden overflow-hidden max-h-0 opacity-0 bg-ink">
+    <nav class="flex flex-col gap-1 px-5 pb-4 font-medium text-white/80">
+      <a href="#menu" class="py-2.5 border-b border-white/10">Menu</a>
+      <a href="#sifa" class="py-2.5 border-b border-white/10">Sifa Zetu</a>
+      <a href="#mawasiliano" class="py-2.5 border-b border-white/10">Mawasiliano</a>
+      <a href="tel:+255755123456" class="mt-3 inline-flex items-center justify-center gap-2 bg-flame text-white font-semibold px-4 py-3 rounded-full">Piga Simu Sasa</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="bg-ink pt-32 pb-24 sm:pt-40 sm:pb-28 relative overflow-hidden">
+  <div class="absolute top-24 left-10 text-gold/30 dot-scatter w-24 h-16 hidden sm:block"></div>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center relative">
+
+    <!-- Left: copy -->
+    <div>
+      <span class="inline-flex items-center gap-2 bg-white/10 text-gold text-xs font-semibold px-4 py-1.5 rounded-full mb-6">
+        <i class="fa-solid fa-location-dot"></i> Kinondoni, Dar es Salaam
+      </span>
+      <h1 class="font-extrabold text-4xl sm:text-5xl text-white leading-[1.12] tracking-tight">
+        Ladha Halisi ya Nyumbani, <span class="text-flame">Kiganjani</span> Mwako
+      </h1>
+      <p class="mt-6 text-white/60 text-base sm:text-lg max-w-md leading-relaxed">
+        Kutoka jikoni letu hadi mezani kwako &mdash; tunapika kwa mapenzi, viungo asili na mapishi ya kienyeji yanayokukumbusha nyumbani.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#menu" class="inline-flex items-center gap-2 bg-flame hover:bg-flame-600 text-white font-semibold px-7 py-4 rounded-full transition-colors">
+          Angalia Menu <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+        <a href="https://wa.me/255755123456" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/50 text-white font-semibold px-7 py-4 rounded-full transition-colors">
+          <i class="fa-brands fa-whatsapp text-[#25D366] text-lg"></i> WhatsApp
+        </a>
+      </div>
+
+      <div class="mt-12 flex items-center gap-6 text-white/50 text-xs sm:text-sm">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-star text-gold"></i> Wateja Waliridhika</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-motorcycle text-gold"></i> Delivery Kinondoni</span>
+      </div>
+    </div>
+
+    <!-- Right: blob-framed photo -->
+    <div class="relative">
+      <div class="blob-frame blob-animate absolute inset-0 bg-flame/25 scale-105"></div>
+      <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=800&q=80"
+           alt="Pilau na nyama choma ya kienyeji" class="relative blob-frame w-full h-[360px] sm:h-[420px] object-cover shadow-2xl">
+      <!-- floating price tag -->
+      <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl px-5 py-3.5 flex items-center gap-3">
+        <span class="chip w-10 h-10 rounded-full flex items-center justify-center text-flame"><i class="fa-solid fa-fire"></i></span>
+        <div class="leading-tight">
+          <p class="text-[11px] text-ink/50 font-medium">Kuanzia</p>
+          <p class="text-sm font-bold text-ink">TZS 10,000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU HIGHLIGHTS: small square cards ===================== -->
+<section id="menu" class="bg-off py-20 sm:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-lg mx-auto mb-14">
+      <span class="text-flame font-semibold text-xs uppercase tracking-[0.2em]">Menu Yetu</span>
+      <h2 class="font-extrabold text-3xl sm:text-4xl mt-3 tracking-tight">Vyakula Maarufu Nyumbani</h2>
+      <p class="mt-4 text-ink/50">Kila sahani imepikwa kwa uangalifu ukitumia viungo vibichi vya sokoni.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="lift bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&q=80" alt="Pilau la Ng'ombe" class="w-full h-40 object-cover">
+        <div class="p-4">
+          <h3 class="font-bold text-sm">Pilau la Ng'ombe</h3>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-flame font-bold text-sm">12,000/=</span>
+            <a href="https://wa.me/255755123456?text=Nataka%20kuagiza%20Pilau%20la%20Ng%27ombe" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white text-xs"><i class="fa-solid fa-plus"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lift bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1615937722923-67f6deaf2cc9?auto=format&fit=crop&w=500&q=80" alt="Ugali Nyama Choma" class="w-full h-40 object-cover">
+        <div class="p-4">
+          <h3 class="font-bold text-sm">Ugali Nyama Choma</h3>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-flame font-bold text-sm">15,000/=</span>
+            <a href="https://wa.me/255755123456?text=Nataka%20kuagiza%20Ugali%20Nyama%20Choma" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white text-xs"><i class="fa-solid fa-plus"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lift bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1598515213692-5f252f707b02?auto=format&fit=crop&w=500&q=80" alt="Wali wa Nazi na Samaki" class="w-full h-40 object-cover">
+        <div class="p-4">
+          <h3 class="font-bold text-sm">Wali wa Nazi na Samaki</h3>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-flame font-bold text-sm">13,500/=</span>
+            <a href="https://wa.me/255755123456?text=Nataka%20kuagiza%20Wali%20wa%20Nazi%20na%20Samaki" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white text-xs"><i class="fa-solid fa-plus"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lift bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&q=80" alt="Mishkaki ya Kuku" class="w-full h-40 object-cover">
+        <div class="p-4">
+          <h3 class="font-bold text-sm">Mishkaki ya Kuku</h3>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-flame font-bold text-sm">10,000/=</span>
+            <a href="https://wa.me/255755123456?text=Nataka%20kuagiza%20Mishkaki%20ya%20Kuku" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-white text-xs"><i class="fa-solid fa-plus"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIFA ZETU: icon-left cards ===================== -->
+<section id="sifa" class="bg-off pb-20 sm:pb-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-lg mx-auto mb-14">
+      <span class="text-flame font-semibold text-xs uppercase tracking-[0.2em]">Kwa Nini Sisi</span>
+      <h2 class="font-extrabold text-3xl sm:text-4xl mt-3 tracking-tight">Sifa Zetu</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm">
+        <span class="chip w-12 h-12 rounded-xl flex items-center justify-center text-flame text-lg mb-5"><i class="fa-solid fa-fire"></i></span>
+        <h3 class="font-bold text-base">Chakula Moto na Safi</h3>
+        <p class="text-sm text-ink/50 mt-2 leading-relaxed">Kila sahani hupikwa baada ya oda yako &mdash; hakuna cha kuhifadhiwa.</p>
+      </div>
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm">
+        <span class="chip w-12 h-12 rounded-xl flex items-center justify-center text-flame text-lg mb-5"><i class="fa-solid fa-motorcycle"></i></span>
+        <h3 class="font-bold text-base">Usafirishaji Haraka Kinondoni</h3>
+        <p class="text-sm text-ink/50 mt-2 leading-relaxed">Tunafikisha chakula popote Kinondoni ndani ya dakika chache.</p>
+      </div>
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm">
+        <span class="chip w-12 h-12 rounded-xl flex items-center justify-center text-flame text-lg mb-5"><i class="fa-solid fa-leaf"></i></span>
+        <h3 class="font-bold text-base">Ladha ya Asili</h3>
+        <p class="text-sm text-ink/50 mt-2 leading-relaxed">Viungo vya kienyeji na mapishi ya jadi ya vizazi na vizazi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DARK CTA BANNER ===================== -->
+<section class="bg-ink py-20 sm:py-24 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
+
+    <div class="order-2 lg:order-1 relative">
+      <div class="blob-frame-alt blob-animate absolute inset-0 bg-gold/20 scale-105"></div>
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
+           alt="Mishkaki ya kuku ikiwa tayari kuagizwa" class="relative blob-frame-alt w-full h-[300px] sm:h-[360px] object-cover shadow-2xl">
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <h2 class="font-extrabold text-3xl sm:text-4xl text-white leading-tight tracking-tight">
+        Agiza Chakula Chako Leo, Tunakuletea Popote Kinondoni
+      </h2>
+      <p class="mt-5 text-white/60 leading-relaxed max-w-md">
+        Chagua unachopenda, tupigie au tuma ujumbe WhatsApp na tutakuletea moto moto mlangoni pako.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="https://wa.me/255755123456" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-flame hover:bg-flame-600 text-white font-semibold px-7 py-4 rounded-full transition-colors">
+          <i class="fa-brands fa-whatsapp"></i> Agiza WhatsApp
+        </a>
+        <a href="tel:+255755123456" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/50 text-white font-semibold px-7 py-4 rounded-full transition-colors">
+          <i class="fa-solid fa-phone"></i> Piga Simu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MAWASILIANO / CONTACT ===================== -->
+<section id="mawasiliano" class="bg-off py-20 sm:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-lg mx-auto mb-14">
+      <span class="text-flame font-semibold text-xs uppercase tracking-[0.2em]">Tupo Karibu Nawe</span>
+      <h2 class="font-extrabold text-3xl sm:text-4xl mt-3 tracking-tight">Mawasiliano na Eneo</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1598515213692-5f252f707b02?auto=format&fit=crop&w=800&q=80" alt="Mgahawa wa Ladha ya Kinondoni" class="w-full h-72 sm:h-80 object-cover">
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm p-8">
+        <ul class="space-y-6">
+          <li class="flex items-start gap-4">
+            <span class="chip w-11 h-11 rounded-xl flex items-center justify-center text-flame shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+            <div><p class="font-bold text-sm">Eneo Letu</p><p class="text-sm text-ink/50 mt-0.5">Mtaa wa Kawawa, Kinondoni, Dar es Salaam</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="chip w-11 h-11 rounded-xl flex items-center justify-center text-flame shrink-0"><i class="fa-solid fa-clock"></i></span>
+            <div><p class="font-bold text-sm">Muda wa Kufunguliwa</p><p class="text-sm text-ink/50 mt-0.5">Kila Siku: Saa 5 Asubuhi &ndash; Saa 4 Usiku</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="chip w-11 h-11 rounded-xl flex items-center justify-center text-flame shrink-0"><i class="fa-solid fa-phone"></i></span>
+            <div><p class="font-bold text-sm">Simu</p><a href="tel:+255755123456" class="text-sm text-ink/50 hover:text-flame transition-colors">+255 755 123 456</a></div>
+          </li>
+        </ul>
+        <a href="tel:+255755123456" class="mt-7 w-full inline-flex items-center justify-center gap-2 bg-flame hover:bg-flame-600 text-white font-semibold px-6 py-3.5 rounded-full transition-colors">
+          <i class="fa-solid fa-phone"></i> Piga Simu Sasa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ink text-white/50 py-10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg bg-flame flex items-center justify-center text-white text-xs"><i class="fa-solid fa-utensils"></i></span>
+      <span class="font-bold text-white text-sm">Ladha ya Kinondoni</span>
+    </div>
+    <div class="flex items-center gap-5 text-lg">
+      <a href="#" aria-label="Instagram" class="hover:text-flame transition-colors"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook" class="hover:text-flame transition-colors"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://wa.me/255755123456" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-flame transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <p class="text-xs">&copy; 2026 Ladha ya Kinondoni.</p>
+  </div>
+</footer>
+
+<!-- ===================== STICKY WHATSAPP BUTTON ===================== -->
+<div class="wa-wrap fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3">
+  <span class="wa-tooltip bg-ink text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">Agiza Hapa</span>
+  <a href="https://wa.me/255755123456?text=Habari%2C%20nataka%20kuagiza%20chakula" target="_blank" rel="noopener" aria-label="Wasiliana kupitia WhatsApp" class="wa-btn w-16 h-16 rounded-full bg-[#25D366] text-white text-3xl flex items-center justify-center shadow-2xl">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIcon = document.getElementById('menuIcon');
+  let menuOpen = false;
+
+  menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    menuToggle.setAttribute('aria-expanded', menuOpen);
+    mobileMenu.style.maxHeight = menuOpen ? mobileMenu.scrollHeight + 'px' : '0px';
+    mobileMenu.style.opacity = menuOpen ? '1' : '0';
+    menuIcon.classList.toggle('fa-bars', !menuOpen);
+    menuIcon.classList.toggle('fa-xmark', menuOpen);
+  });
+
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      menuIcon.classList.remove('fa-xmark');
+      menuIcon.classList.add('fa-bars');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
